@@ -1,0 +1,14 @@
+[project]
+  name            = "games-grid"
+  version         = "0.1.0"
+  description     = "Uma aplicação de uso do PostgreSQL em Python."
+  readme          = "README.md"
+  requires-python = ">=3.14"
+  authors         = [{ name = "kodiitulip", email = "kodii.tulip@proton.me" }]
+  dependencies    = [
+    "psycopg2-binary>=2.9.13",
+    "rustshed>=0.5.0",
+]
+
+[project.scripts]
+  games-grid = "games_grid:main"
