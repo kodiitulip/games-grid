@@ -14,18 +14,16 @@
     inputs.flake-parts.lib.mkFlake { inherit inputs; } {
       systems = [ "x86_64-linux" ];
       perSystem =
-        { pkgs, system, ... }:
-        let
-          libs = with pkgs; [
-            uv
-            python314
-            zlib
-          ];
-        in
+        { pkgs, ... }:
         {
-          devShells.default = pkgs.mkShell {
-            nativeBuildInputs = with pkgs; [ pkg-config ] ++ libs;
-            env.LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath libs;
+          devShells.default = pkgs.mkShell rec {
+            nativeBuildInputs = with pkgs; [
+              patchelf
+              uv
+              python314
+              zlib
+            ];
+            env.LD_LIBRARY_PATH = pkgs.lib.makeLibraryPath nativeBuildInputs;
           };
         };
     };
