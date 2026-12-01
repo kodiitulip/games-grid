@@ -1,5 +1,9 @@
 # GamesGrid
 
+Equipe:
+
+- Kodie Freitas Sales: 561525
+
 Uma aplicação de uso do PostgreSQL em Python.
 
 O banco de dados é simples, uma pequena biblioteca de jogos com algumas informações.
