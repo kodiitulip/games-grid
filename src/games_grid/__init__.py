@@ -1,5 +1,5 @@
 from games_grid.data_access import GridDataAccess
-from games_grid.types import NullType
+from games_grid.types import NULL
 
 
 class TUIGrid:
@@ -236,7 +236,7 @@ q) Voltar
                 or None
             )
             pubb = (
-                NullType
+                NULL
                 if pubb and pubb.upper() == "NULL"
                 else int(pubb)
                 if pubb

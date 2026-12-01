@@ -49,10 +49,10 @@ class GridDataAccess:
 
     def insert_game(
         self,
-        name: str | None = None,
-        description: str | None = None,
-        studio_id: int | None = None,
-        publisher_id: int | NullType | None = None,
+        name: str,
+        description: str,
+        studio_id: int,
+        publisher_id: int | None,
     ):
         try:
             with self.connect() as client, client.cursor() as cursor:
@@ -60,7 +60,7 @@ class GridDataAccess:
                     "insert into games (studio_id, publisher_id, name, description) values (%s, %s, %s, %s)",
                     (
                         studio_id,
-                        publisher_id if publisher_id else None,
+                        publisher_id,
                         name,
                         description,
                     ),
@@ -75,7 +75,7 @@ class GridDataAccess:
         id: int,
         *,
         studio_id: int | None = None,
-        publisher_id: int | type[NullType] | None = None,
+        publisher_id: int | NullType | None = None,
         name: str | None = None,
         description: str | None = None,
     ) -> bool:
