@@ -10,14 +10,14 @@ class TUIGrid:
         while True:
             print("""
 ╔════════════════════════╗
-║ Games Grid           ║
+║ Games Grid             ║
 ╚════════════════════════╝
 1) Jogos
 2) Estúdios
 3) Publicadoras
 q) Sair
 """)
-            choice = input("Digite uma opção (1..1 / q): ")
+            choice = input("Digite uma opção (1..3 / q): ")
             match choice:
                 case "1":
                     self.menu_games()
@@ -107,9 +107,9 @@ q) Voltar
     def menu_publisher(self) -> None:
         while True:
             print("""
-╔════════════════════════╗
+╔══════════════════════════╗
 ║ Cadastro de Publicadoras ║
-╚════════════════════════╝
+╚══════════════════════════╝
 1) Listar todas as Publicadoras
 2) Pesquisar uma Publicadora por ID
 3) Inserir uma Publicadora
